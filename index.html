@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zone I Curriculum Feedback 2025-26</title>
+  <title>Zone I Curriculum Feedback 2026-27</title>
   <style>
     :root {
       --navy:#153a5b;
@@ -251,7 +251,7 @@
     <header class="hero">
       <a id="reportsLink" class="reports-link" href="#" target="_blank" rel="noopener">Faculty Login</a>
       <h1>STUDENT FEEDBACK ON CURRICULUM</h1>
-      <p>విద్యార్థుల నుండి పాఠ్యప్రణాళికపై అభిప్రాయం · Academic Year 2025-26 · Even Semester</p>
+      <p>విద్యార్థుల నుండి పాఠ్యప్రణాళికపై అభిప్రాయం · Academic Year 2026-27 · Even Semester</p>
       <div class="progress-wrap">
         <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
         <div id="progressText" class="progress-text">0 / 10</div>
@@ -273,17 +273,17 @@
           <div class="details-grid">
             <div class="field">
               <label for="zone">Zone</label>
-              <select id="zone" name="zone" required><option value="" selected disabled>Select zone</option></select>
+              <select id="zone" name="zone" required disabled><option value="I" selected>I</option></select>
             </div>
             <div class="field">
               <label for="district">District</label>
-              <select id="district" name="district" required disabled><option value="" selected disabled>Select district</option></select>
+              <select id="district" name="district" required><option value="" selected disabled>Select district</option><option value="Srikakulam">Srikakulam</option><option value="Parvathipuram Manyam">Parvathipuram Manyam</option><option value="Vizianagaram">Vizianagaram</option><option value="Visakhapatnam">Visakhapatnam</option><option value="Alluri Sitharama Raju">Alluri Sitharama Raju</option><option value="Anakapalli">Anakapalli</option></select>
             </div>
             <div class="field college">
               <label for="college">College Name &amp; Place</label>
-              <select id="college" name="college" required disabled><option value="" selected disabled>Select college</option></select>
+              <select id="college" name="college" required disabled><option value="" selected disabled>Select district first</option></select>
             </div>
-            <div class="field"><label for="academicYear">Academic Year</label><select id="academicYear" name="academicYear" required disabled><option value="2025-26" selected>2025-26</option></select></div>
+            <div class="field"><label for="academicYear">Academic Year</label><select id="academicYear" name="academicYear" required disabled><option value="2026-27" selected>2026-27</option></select></div>
             <div class="field"><label for="semesterType">Type of Semester</label><select id="semesterType" name="semesterType" required disabled><option value="Even" selected>Even</option></select></div>
             <div class="field"><label for="semester">Semester</label><select id="semester" name="semester" required disabled><option value="">Select semester type first</option></select></div>
             <input id="year" name="year" type="hidden">
@@ -675,7 +675,7 @@
   }
   function updateDistrictDropdown() {
     resetDependentSelect(districtSelect, "Select district");
-    resetDependentSelect(collegeSelect, "Select college");
+    resetDependentSelect(collegeSelect, "Select district first");
     if (!zoneSelect.value) return;
     addOptions(
       districtSelect,
@@ -684,15 +684,14 @@
     districtSelect.disabled = false;
   }
   function updateCollegeDropdown() {
-    resetDependentSelect(collegeSelect, "Select college");
+    resetDependentSelect(collegeSelect, "Select district first");
     if (!zoneSelect.value || !districtSelect.value) return;
-    addOptions(
-      collegeSelect,
-      collegeData
-        .filter(r => r.zone === zoneSelect.value && r.district === districtSelect.value)
-        .map(r => r.college)
-    );
-    collegeSelect.disabled = false;
+    resetDependentSelect(collegeSelect, "Select college");
+    const colleges = uniqueInOrder(collegeData
+      .filter(r => r.zone === zoneSelect.value && r.district === districtSelect.value)
+      .map(r => r.college));
+    addOptions(collegeSelect, colleges);
+    collegeSelect.disabled = colleges.length === 0;
   }
   function getSelectedCollegeRecord() {
     return collegeData.find(r =>
@@ -811,14 +810,7 @@
   successModal.addEventListener("click", e => { if (e.target === successModal) closeSuccessModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && successModal.classList.contains("show")) closeSuccessModal(); });
 
-  populateZones();
-  updateSemesterDropdown();
-  populateSimpleSelect(programmeSelect, programmes);
-  updateCourseDropdown();
-  renderQuestions();
-  setToday();
-  updateSummary();
-
+  // Register dropdown handlers before rendering the rest of the form.
   zoneSelect.addEventListener("change", updateDistrictDropdown);
   districtSelect.addEventListener("change", updateCollegeDropdown);
   semesterTypeSelect.addEventListener("change", updateSemesterDropdown);
@@ -826,6 +818,15 @@
   programmeSelect.addEventListener("change", updateCourseDropdown);
   courseSelect.addEventListener("change", updateClassAndProgrammeName);
   form.addEventListener("change", updateSummary);
+
+
+  populateZones();
+  updateSemesterDropdown();
+  populateSimpleSelect(programmeSelect, programmes);
+  updateCourseDropdown();
+  renderQuestions();
+  setToday();
+  updateSummary();
 
   // Generic JSONP helper (the web app answers GET requests with a callback).
   function jsonp(prefix, params, timeoutMs) {
