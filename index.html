@@ -53,12 +53,11 @@
     .instructions p { margin:0; font-size:13px; line-height:1.55; }
     .details-grid {
       display:grid;
-      grid-template-columns:repeat(12,1fr);
+      grid-template-columns:repeat(3,minmax(0,1fr));
       gap:12px;
     }
-    .field { grid-column:span 4; }
-    .field.college { grid-column:span 12; min-width:0; }
-    .field.student-name { grid-column:span 6; }
+    .field, .field.college, .field.student-name { grid-column:auto; min-width:0; }
+    .details-grid label { font-size:14px; }
     label {
       display:block;
       margin-bottom:6px;
@@ -75,8 +74,10 @@
       background:#fff;
       color:var(--text);
       font:inherit;
+      font-size:14px;
+      min-width:0;
+      max-width:100%;
     }
-    #college { font-size:11px; padding-left:6px; padding-right:6px; }
     input[readonly] { background:#f6f8fa; }
     textarea { min-height:110px; resize:vertical; line-height:1.45; }
     .field-help { margin-top:4px; color:var(--muted); font-size:10px; }
@@ -229,7 +230,8 @@
       background:var(--navy); color:#fff; font-weight:800; cursor:pointer;
     }
     @media(max-width:760px) {
-      .field, .field.college, .field.lecturer, .field.student-name, .scale-inner { grid-template-columns:1fr; }
+      .details-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .scale-inner { grid-template-columns:1fr; }
       .rating-group { padding-left:13px; }
     }
     @media(max-width:520px) {
