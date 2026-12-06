@@ -295,7 +295,7 @@
               <label for="course">Course / Major</label>
               <select id="course" name="course" required disabled><option value="" selected disabled>Select programme first</option></select>
             </div>
-            <div class="field"><label for="subject">Subject</label><select id="subject" name="subject" required><option value="" selected>Select subject</option><option>English</option><option>Telugu</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Computer Science</option><option>Botany</option><option>Zoology</option><option>History</option><option>Economics</option><option>Commerce</option><option>Computer Applications</option></select></div>
+            <div class="field"><label for="subject">Subject</label><select id="subject" name="subject" required><option value="" selected>Select subject</option><option value="Accounting">Accounting</option><option value="Agriculture and Rural Development">Agriculture and Rural Development</option><option value="Analytical Chemistry">Analytical Chemistry</option><option value="Animation">Animation</option><option value="Anthropology">Anthropology</option><option value="Applied Mathematics">Applied Mathematics</option><option value="Aquaculture">Aquaculture</option><option value="Archeology">Archeology</option><option value="Artificial Intelligence">Artificial Intelligence</option><option value="Banking">Banking</option><option value="Biochemistry">Biochemistry</option><option value="Bioinformatics">Bioinformatics</option><option value="Biomedical Science">Biomedical Science</option><option value="Biotechnology">Biotechnology</option><option value="Botany">Botany</option><option value="Business Process Management">Business Process Management</option><option value="Cement Sciences">Cement Sciences</option><option value="Chemistry">Chemistry</option><option value="Commerce">Commerce</option><option value="Computer Applications">Computer Applications</option><option value="Computer Science">Computer Science</option><option value="Computer Science &amp; Cognitive Systems (TCS Collaboration)">Computer Science &amp; Cognitive Systems (TCS Collaboration)</option><option value="Cyber Forensics">Cyber Forensics</option><option value="Dairy Science">Dairy Science</option><option value="Data Analytics">Data Analytics</option><option value="Data Science">Data Science</option><option value="Digital Marketing">Digital Marketing</option><option value="Economics">Economics</option><option value="Electronics">Electronics</option><option value="English">English</option><option value="Environmental Science">Environmental Science</option><option value="Finance">Finance</option><option value="Fisheries">Fisheries</option><option value="Food Science and Nutrition">Food Science and Nutrition</option><option value="Food Science and Technology">Food Science and Technology</option><option value="Forensic Science">Forensic Science</option><option value="Geography">Geography</option><option value="Geology">Geology</option><option value="Hindi">Hindi</option><option value="History">History</option><option value="Home Science">Home Science</option><option value="Human Genetics">Human Genetics</option><option value="Human Resource Management">Human Resource Management</option><option value="Industrial Chemistry">Industrial Chemistry</option><option value="Industrial Electronics">Industrial Electronics</option><option value="Industrial Relations &amp; Personnel Management">Industrial Relations &amp; Personnel Management</option><option value="Information Technology">Information Technology</option><option value="Internet of Things">Internet of Things</option><option value="Journalism and Mass Communication">Journalism and Mass Communication</option><option value="Logistics">Logistics</option><option value="Mathematics">Mathematics</option><option value="Medical Lab Technology">Medical Lab Technology</option><option value="Medical Technology">Medical Technology</option><option value="Microbiology">Microbiology</option><option value="Mineral Beneficiation">Mineral Beneficiation</option><option value="Multimedia">Multimedia</option><option value="Nutrition">Nutrition</option><option value="Organic Chemistry">Organic Chemistry</option><option value="Organic Farming">Organic Farming</option><option value="Oriya">Oriya</option><option value="Philosophy">Philosophy</option><option value="Physics">Physics</option><option value="Plant Biotechnology">Plant Biotechnology</option><option value="Political Science">Political Science</option><option value="Psychology">Psychology</option><option value="Public Administration">Public Administration</option><option value="Public Policy">Public Policy</option><option value="Rural Development">Rural Development</option><option value="Sanskrit">Sanskrit</option><option value="Sericulture">Sericulture</option><option value="Social Work">Social Work</option><option value="Sociology">Sociology</option><option value="Special English">Special English</option><option value="Special Hindi">Special Hindi</option><option value="Special Oriya">Special Oriya</option><option value="Special Sanskrit">Special Sanskrit</option><option value="Special Telugu">Special Telugu</option><option value="Special Urdu">Special Urdu</option><option value="Statistics">Statistics</option><option value="Tax Procedures &amp; Practice">Tax Procedures &amp; Practice</option><option value="Telugu">Telugu</option><option value="Tourism and Travel Management">Tourism and Travel Management</option><option value="Urdu">Urdu</option><option value="Visual Communication">Visual Communication</option><option value="Zoology">Zoology</option></select></div>
             <input id="className" name="className" type="hidden">
 
             <div class="field student-name">
@@ -603,16 +603,93 @@
   const programmes = ["B.A", "B.Com", "B.Sc"];
   const programmeCourses = {
   "B.A": [
-    "Political Science"
+    "Anthropology",
+    "Archeology",
+    "Economics",
+    "Hindi",
+    "History",
+    "Human Resource Management",
+    "Industrial Relations & Personnel Management",
+    "Journalism and Mass Communication",
+    "Mathematics",
+    "Philosophy",
+    "Political Science",
+    "Psychology",
+    "Public Administration",
+    "Public Policy",
+    "Rural Development",
+    "Sanskrit",
+    "Social Work",
+    "Sociology",
+    "Special English",
+    "Special Hindi",
+    "Special Oriya",
+    "Special Sanskrit",
+    "Special Telugu",
+    "Special Urdu",
+    "Statistics",
+    "Tourism and Travel Management"
   ],
   "B.Com": [
-    "Computer Applications"
+    "Accounting",
+    "Banking",
+    "Business Process Management",
+    "Commerce",
+    "Computer Applications",
+    "Digital Marketing",
+    "Finance",
+    "Logistics",
+    "Tax Procedures & Practice"
   ],
   "B.Sc": [
-    "Mathematics",
-    "Physics",
+    "Agriculture and Rural Development",
+    "Analytical Chemistry",
+    "Animation",
+    "Applied Mathematics",
+    "Aquaculture",
+    "Artificial Intelligence",
+    "Biochemistry",
+    "Bioinformatics",
+    "Biomedical Science",
+    "Biotechnology",
+    "Botany",
+    "Cement Sciences",
     "Chemistry",
     "Computer Science",
+    "Computer Science & Cognitive Systems (TCS Collaboration)",
+    "Cyber Forensics",
+    "Dairy Science",
+    "Data Analytics",
+    "Data Science",
+    "Electronics",
+    "Environmental Science",
+    "Fisheries",
+    "Food Science and Nutrition",
+    "Food Science and Technology",
+    "Forensic Science",
+    "Geography",
+    "Geology",
+    "Home Science",
+    "Human Genetics",
+    "Industrial Chemistry",
+    "Industrial Electronics",
+    "Information Technology",
+    "Internet of Things",
+    "Mathematics",
+    "Medical Lab Technology",
+    "Medical Technology",
+    "Microbiology",
+    "Mineral Beneficiation",
+    "Multimedia",
+    "Nutrition",
+    "Organic Chemistry",
+    "Organic Farming",
+    "Physics",
+    "Plant Biotechnology",
+    "Psychology",
+    "Sericulture",
+    "Statistics",
+    "Visual Communication",
     "Zoology"
   ]
 };
