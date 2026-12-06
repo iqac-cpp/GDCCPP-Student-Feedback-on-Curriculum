@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GDC Cheepurupalli Curriculum Feedback 2025-26</title>
+  <title>Zone I Curriculum Feedback 2025-26</title>
   <style>
     :root {
       --navy:#153a5b;
@@ -369,7 +369,236 @@
   const semesterSelect = document.getElementById("semester");
   const SEMESTERS = {Even: ["II", "IV"]};
 
-  const collegeData = [{"zone": "I", "district": "Vizianagaram", "college": "GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI", "officialCollege": "GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI", "lecturers": [{"id": "L0320", "salutation": "Dr.", "name": "BODDURU VIJAYAESWARA RAO", "subjects": ["TELUGU"]}, {"id": "L0321", "salutation": "Miss.", "name": "K USHA JYOTHI", "subjects": ["ENGLISH"]}, {"id": "L0322", "salutation": "Dr.", "name": "KANTIMAHANTI JWALAMUKHI", "subjects": ["ZOOLOGY"]}, {"id": "L0323", "salutation": "Mr.", "name": "MANDAPATI RAMESH KUMAR", "subjects": ["PHYSICS"]}, {"id": "L0324", "salutation": "Dr.", "name": "PEDDADA SUJATHA", "subjects": ["CHEMISTRY"]}, {"id": "L0325", "salutation": "Dr.", "name": "RAPAKA PRAMEELA", "subjects": ["BOTANY"]}]}];
+  const collegeData = [
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC (M), Srikakulam",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE (MEN), SRIKAKULAM"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC (W)(A), Srikakulam",
+    "officialCollege": "GOVERNMENT COLLEGE FOR WOMEN (AUTONOMOUS), SRIKAKULAM"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Amadalavalasa",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, AMADALAVALASA"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Baruva",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, BARUVA"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Ichapuram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, ICHAPURAM"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Narasannapeta",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, NARASANNAPETA"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC, Palakonda",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, PALAKONDA"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Palasa",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, PALASA"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Pathapatnam",
+    "officialCollege": "GOVERNMENT MODEL DEGREE COLLEGE, PATHAPATNAM"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Ponduru",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, PONDURU"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GDC, Rajam",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, RAJAM"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC, Seethampeta",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, SEETHAMPETA"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Tekkali",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, TEKKALI"
+  },
+  {
+    "zone": "I",
+    "district": "Srikakulam",
+    "college": "GDC, Thogaram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, THOGARAM"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC, Veeraghattam",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, VEERAGHATTAM"
+  },
+  {
+    "zone": "I",
+    "district": "Visakhapatnam",
+    "college": "GDC (Dr.VSK)(A), Visakhapatnam",
+    "officialCollege": "DR V S KRISHNA GOVERNMENT DEGREE COLLEGE (AUTONOMOUS), VISAKHAPATNAM"
+  },
+  {
+    "zone": "I",
+    "district": "Alluri Sitharama Raju",
+    "college": "GDC (W), Araku Valley",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE FOR WOMEN, ARAKU VALLEY"
+  },
+  {
+    "zone": "I",
+    "district": "Alluri Sitharama Raju",
+    "college": "GDC (W), Marripalem",
+    "officialCollege": null
+  },
+  {
+    "zone": "I",
+    "district": "Visakhapatnam",
+    "college": "GDC (W), Tagarapuvalasa",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, TAGARAPUVALASA"
+  },
+  {
+    "zone": "I",
+    "district": "Visakhapatnam",
+    "college": "GDC (W), Visakhapatnam",
+    "officialCollege": "VISAKHA GOVERNMENT DEGREE COLLEGE FOR WOMEN (AUTONOMOUS), VISAKHAPATNAM"
+  },
+  {
+    "zone": "I",
+    "district": "Alluri Sitharama Raju",
+    "college": "GDC, Araku Valley",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, ARAKU VALLEY"
+  },
+  {
+    "zone": "I",
+    "district": "Visakhapatnam",
+    "college": "GDC, Bheemunipatnam",
+    "officialCollege": "SVLNS GOVERNMENT DEGREE COLLEGE, BHEEMUNIPATNAM"
+  },
+  {
+    "zone": "I",
+    "district": "Alluri Sitharama Raju",
+    "college": "GDC, Chintapalli",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, CHINTAPALLI"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, Chodavaram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, CHODAVARAM"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, Nakkapalli",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, NAKKAPALLI"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, Narsipatnam",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, NARSIPATNAM"
+  },
+  {
+    "zone": "I",
+    "district": "Alluri Sitharama Raju",
+    "college": "GDC, Paderu",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, PADERU"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, Sabbavaram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, SABBAVARAM"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, V.Madugula",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, V.MADUGULA"
+  },
+  {
+    "zone": "I",
+    "district": "Anakapalli",
+    "college": "GDC, Yellamanchili",
+    "officialCollege": "S G A GOVERNMENT DEGREE COLLEGE (AUTONOMOUS), YELLAMANCHILLI"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GDC (MR) Sanskrit, Vizianagaram",
+    "officialCollege": "M R GOVERNMENT SANSKRIT COLLEGE, VIZIANAGARAM"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC (SV), Parvathipuram",
+    "officialCollege": "SRI VENKATESWARA GOVERNMENT DEGREE COLLEGE, PARVATHIPURAM"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GDC, Gajapathinagaram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, GAJAPATHINAGARAM"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC, Gummalaxmipuram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, GUMMALAKSHMIPURAM"
+  },
+  {
+    "zone": "I",
+    "district": "Parvathipuram Manyam",
+    "college": "GDC, Salur",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, SALUR"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GDC, Srungavarapukota",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, SRUNGAVARAPUKOTA"
+  },
+  {
+    "zone": "I",
+    "district": "Vizianagaram",
+    "college": "GDC, Vizianagaram",
+    "officialCollege": "GOVERNMENT DEGREE COLLEGE, VIZIANAGARAM"
+  }
+];
 
   const programmes = ["B.A", "B.Com", "B.Sc"];
   const programmeCourses = {
@@ -439,10 +668,10 @@
     });
   }
   function populateZones() {
+    // Keep Zone I fixed; students choose their district and college.
     zoneSelect.replaceChildren(new Option("I", "I", true, true));
-    districtSelect.replaceChildren(new Option("Vizianagaram", "Vizianagaram", true, true));
-    collegeSelect.replaceChildren(new Option("GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI", "GOVERNMENT DEGREE COLLEGE, CHEEPURUPALLI", true, true));
-    zoneSelect.disabled = districtSelect.disabled = collegeSelect.disabled = true;
+    zoneSelect.disabled = true;
+    updateDistrictDropdown();
   }
   function updateDistrictDropdown() {
     resetDependentSelect(districtSelect, "Select district");
