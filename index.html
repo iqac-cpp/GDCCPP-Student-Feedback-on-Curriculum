@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="curriculum-form-version" content="browser-duplicates-2026-27-v1">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zone I Curriculum Feedback 2026-27</title>
   <style>
@@ -349,7 +350,7 @@
         <div id="status" class="status" role="status" aria-live="polite"></div>
       </div>
 
-      <p class="privacy">The information submitted in this curriculum feedback form will be used for academic quality improvement and institutional review.</p>
+      <p class="privacy">Feedback is used for academic quality improvement. This browser is remembered to limit repeat submissions for the same college, academic year, semester, programme, major and subject.</p>
     </form>
   </main>
 
@@ -915,7 +916,8 @@
       const timeout = setTimeout(() => finish(new Error("Request timed out.")), timeoutMs || 12000);
       function finish(error, result) {
         clearTimeout(timeout);
-        delete window[callback];
+        window[callback] = () => {};
+        setTimeout(() => { delete window[callback]; }, 60000);
         script.remove();
         if (error) reject(error); else resolve(result);
       }
@@ -952,42 +954,117 @@
   }
 
 
-  // Confirm the saved sheet row even if the POST or a receipt check times out.
-  // Send exactly one POST; polling never submits feedback again.
-  async function submitAndConfirm(data, onProgress) {
+  const curriculumBrowserStorage = {
+    id: 'curriculumFeedback.browserId.v1',
+    done: 'curriculumFeedback.saved.v1:',
+    pending: 'curriculumFeedback.pending.v1:'
+  };
+  function curriculumBrowserUuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+    return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+  }
+  function curriculumBrowserIdentity() {
+    try {
+      let id = localStorage.getItem(curriculumBrowserStorage.id);
+      if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id || '')) {
+        id = curriculumBrowserUuid(); localStorage.setItem(curriculumBrowserStorage.id, id);
+      }
+      if (localStorage.getItem(curriculumBrowserStorage.id) !== id) throw new Error('Storage unavailable');
+      return id;
+    } catch (error) {
+      throw new Error('Allow site storage in this browser before submitting feedback.');
+    }
+  }
+  function curriculumBrowserScope(data) {
+    const normalize = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    return JSON.stringify([GOOGLE_SCRIPT_URL,data.officialCollege || data.college,data.academicYear,
+      data.semester,data.programme,data.course,data.subject].map(normalize));
+  }
+  function curriculumBrowserReceipt(data, timeoutMs = 12000) {
+    return jsonp('curriculumBrowser_', {
+      formType:'curriculum',action:'browserReceipt',browserId:data.browserId,responseId:data.responseId,
+      zone:data.zone,district:data.district,college:data.college,officialCollege:data.officialCollege || '',
+      academicYear:data.academicYear,semester:data.semester,programme:data.programme,course:data.course,subject:data.subject
+    }, timeoutMs);
+  }
+  function curriculumBrowserMarkSaved(scope, receipt) {
+    try {
+      localStorage.setItem(curriculumBrowserStorage.done + scope, JSON.stringify({responseId:receipt.responseId}));
+      localStorage.removeItem(curriculumBrowserStorage.pending + scope);
+    } catch (ignored) { /* The server still enforces the saved browser key. */ }
+  }
+  function curriculumBrowserReadReceipt(receipt, data, scope) {
+    if (!receipt) return false;
+    if (!Object.prototype.hasOwnProperty.call(receipt, 'found') && !['pending','error'].includes(receipt.status)) {
+      throw new Error('Browser protection is not enabled on the server yet. Update Code.gs and deploy a New version.');
+    }
+    if (receipt.found && !receipt.duplicate && receipt.responseId === data.responseId) {
+      curriculumBrowserMarkSaved(scope, receipt); return true;
+    }
+    if (receipt.duplicate || receipt.status === 'error') {
+      if (receipt.found && receipt.duplicate) curriculumBrowserMarkSaved(scope, receipt);
+      else { try { localStorage.removeItem(curriculumBrowserStorage.pending + scope); } catch (ignored) {} }
+      throw new Error(receipt.message || 'Feedback has already been submitted for this combination.');
+    }
+    return false;
+  }
+  async function submitBrowserCurriculum(data, onProgress) {
+    data.browserId = curriculumBrowserIdentity();
+    const scope = curriculumBrowserScope(data);
+    let responseId;
+    try {
+      if (localStorage.getItem(curriculumBrowserStorage.done + scope)) {
+        throw new Error('This browser has already submitted feedback for this college, academic year, semester, programme, course/major and subject.');
+      }
+      responseId = localStorage.getItem(curriculumBrowserStorage.pending + scope);
+      if (!/^CFB-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(responseId || '')) {
+        responseId = 'CFB-' + curriculumBrowserUuid();
+        localStorage.setItem(curriculumBrowserStorage.pending + scope, responseId);
+      }
+    } catch (error) { throw error; }
+    data.responseId = responseId;
+    onProgress('Checking for an earlier submission…');
+    let receipt;
+    try { receipt = await curriculumBrowserReceipt(data); }
+    catch (error) { console.warn('Browser pre-check unavailable; the server will check again.', error); }
+    if (curriculumBrowserReadReceipt(receipt, data, scope)) return receipt;
+    let namedDuplicate;
+    try { namedDuplicate = await checkDuplicate(data); }
+    catch (error) { console.warn('Name pre-check unavailable; the server will check again.', error); }
+    if (namedDuplicate && namedDuplicate.duplicate) {
+      // A previous uncertain request may already be saved: check its bound receipt again.
+      let recovered;
+      try { recovered = await curriculumBrowserReceipt(data); }
+      catch (error) { console.warn('Could not recheck the pending response.', error); }
+      if (curriculumBrowserReadReceipt(recovered, data, scope)) return recovered;
+      throw new Error(namedDuplicate.message || 'Feedback has already been submitted by this student.');
+    }
+    onProgress('Saving your feedback. Please keep this page open.');
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 90000);
-    onProgress("Saving your feedback. Please keep this page open.");
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST", mode: "no-cors", redirect: "follow",
-        headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
-        body: new URLSearchParams(data).toString(), signal: controller.signal
-      });
-    } catch (error) {
-      console.warn("POST confirmation unavailable; checking the saved response.", error);
-    } finally {
-      clearTimeout(timeoutId);
-    }
     const deadline = Date.now() + 360000;
-    while (Date.now() < deadline) {
-      onProgress("Checking that your feedback has been saved. Please do not submit again.");
-      let receipt;
-      try {
-        receipt = await lookupReceipt(data.responseId);
-      } catch (error) {
-        console.warn("Receipt check unavailable; retrying.", error);
+    // Send one POST. A failed or timed-out POST does not trigger another POST.
+    fetch(GOOGLE_SCRIPT_URL, {
+      method:'POST',mode:'no-cors',redirect:'follow',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:new URLSearchParams(data).toString(),signal:controller.signal
+    }).catch(error => console.warn('Checking the saved response after POST uncertainty.', error));
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      while (Date.now() < deadline) {
+        onProgress('Checking that your feedback has been saved. Please do not submit again.');
+        receipt = null;
+        try { receipt = await curriculumBrowserReceipt(data, Math.min(12000, deadline - Date.now())); }
+        catch (error) { console.warn('Receipt check unavailable; retrying.', error); }
+        if (curriculumBrowserReadReceipt(receipt, data, scope)) return receipt;
+        const remaining = deadline - Date.now();
+        if (remaining > 0) await new Promise(resolve => setTimeout(resolve, Math.min(3000, remaining)));
       }
-      if (receipt && receipt.duplicate) {
-        throw new Error(receipt.message || "Feedback has already been submitted by this student.");
-      }
-      // A saved response is successful even while its PDF is being generated.
-      if (receipt && receipt.found) return receipt;
-      if (Date.now() < deadline) {
-        await new Promise(resolve => setTimeout(resolve, Math.min(4000, deadline - Date.now())));
-      }
-    }
-    throw new Error("We could not confirm the submission after waiting. Please check the response sheet before submitting again. Reference: " + data.responseId);
+      throw new Error('We could not confirm the submission. Your response reference is ' + responseId + '. Keep your answers and try again later; the same reference will be checked before another submission.');
+    } finally { clearTimeout(timeoutId); controller.abort(); }
   }
 
   form.addEventListener("submit", async (event) => {
@@ -1046,22 +1123,7 @@
     submitBtn.textContent = "SUBMITTING...";
 
     try {
-      // Step 1: ask the server if this student has already submitted.
-      // If the check itself fails (network), carry on: the server
-      // enforces the rule again when it saves.
-      let precheck = null;
-      try {
-        precheck = await checkDuplicate(data);
-      } catch (checkErr) {
-        console.warn("Duplicate pre-check unavailable:", checkErr);
-      }
-      if (precheck && precheck.duplicate) {
-        throw new Error(precheck.message || "Feedback has already been submitted by this student.");
-      }
-
-      const responseId = "CFB-" + crypto.randomUUID();
-      data.responseId = responseId;
-      const receipt = await submitAndConfirm(data, message => {
+      const receipt = await submitBrowserCurriculum(data, message => {
         statusEl.textContent = message;
       });
       const pdfNote = receipt.pdfStatus === "Generated"
